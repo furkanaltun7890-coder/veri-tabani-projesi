@@ -18,14 +18,14 @@ Proje kapsamında veri tabanı tasarımı, tablolar arasındaki ilişkiler ve ER
 - Veri tabanı tasarımını uygulamak.
 - Market yönetim süreçlerini veri tabanı üzerinden modellemek.
 
-## 🛠️ Kullanılan Teknolojiler
+##  Kullanılan Teknolojiler
 
-- SQL Server (kullanıldıysa)
+
 - SQL
 - Draw\.io
 
 
-## 🖼️ ER Diagram
+## ER Diagram
 
 Projenin veri tabanı ilişkilerini gösteren ER diyagramı:
 
