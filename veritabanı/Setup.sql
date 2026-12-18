@@ -86,3 +86,41 @@ SELECT * FROM Urunler;
 SELECT * FROM SatilanUrunler;
 SELECT * FROM MagazaUrun;
 SELECT * FROM UrunSatis;
+
+Select SUM(Adet) AS ToplamUrun
+from Urunler;
+
+Select k.KategoriAdi, Sum(u.Adet) AS ToplamAdet
+from Kategori K
+JOIN Urunler u ON k.id = u.KategoriID
+GROUP BY k.kategoriAdi;
+
+Select k.KategoriAdi, Sum(u.Fiyat) AS ToplamFiyat
+from Kategori K
+JOIN Urunler u ON k.id = u.KategoriID
+GROUP BY k.kategoriAdi;
+
+
+SELECT m.Adi, SUM(u.Adet) AS ToplamAdet
+FROM Magaza m
+JOIN MagazaUrun mu ON m.id = mu.MagazaID
+JOIN Urunler u ON mu.UrunID = u.id
+GROUP BY m.Adi;
+
+SELECT SUM(Adet) AS SatilanToplamUrun
+FROM SatilanUrunler;
+
+    SELECT SUM(Fiyat * Adet) AS ToplamCiro
+    FROM SatilanUrunler;
+
+    SELECT k.KategoriAdi, SUM(su.Adet) AS SatilanAdet
+FROM Kategori k
+JOIN Urunler u ON k.id = u.KategoriID
+JOIN UrunSatis us ON u.id = us.UrunID
+JOIN SatilanUrunler su ON us.SatilanUrunID = su.id
+GROUP BY k.KategoriAdi;
+
+SELECT m.Adi, COUNT(c.id) AS CalisanSayisi
+FROM Magaza m
+JOIN Calisan c ON m.id = c.MagazaID
+GROUP BY m.Adi;
